@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=440, user-scalable=no">
+<title>Pay Bill</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+:root {
+  --primary: #0B2C6B;
+  --background: #F2F4F8;
+  --card: #FFFFFF;
+  --border: #E5E7EB;
+}
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+</style>
+</head>
+
+<body class="bg-neutral-900 min-h-screen flex items-center justify-center">
+
+<div class="w-full max-w-[440px] min-h-screen bg-[var(--background)] flex flex-col shadow-2xl">
+
+  <!-- HEADER -->
+  <div class="bg-[var(--primary)] text-white px-5 pt-10 pb-6 rounded-b-[2rem] shadow-lg">
+    <div class="flex items-center gap-3 mb-3">
+      <button onclick="history.back()" class="text-xl">←</button>
+      <h1 class="text-lg font-semibold">Pay Bill</h1>
+    </div>
+
+    <input id="searchInput"
+      type="text"
+      placeholder="Search organization or type"
+      class="w-full rounded-xl px-4 py-2 text-sm text-black outline-none"
+      onkeyup="filterProviders()"
+    >
+  </div>
+
+  <!-- CONTENT -->
+  <div class="flex-1 overflow-y-auto px-4 pt-6 pb-20">
+
+    <!-- Categories -->
+    <h2 class="text-sm font-semibold mb-3 text-gray-600">All Categories</h2>
+
+    <div class="grid grid-cols-4 gap-4 mb-6 text-center text-xs">
+
+      <div onclick="setCategory('Electricity')" class="cursor-pointer category">⚡<br>Electricity</div>
+      <div onclick="setCategory('Gas')" class="cursor-pointer category">🔥<br>Gas</div>
+      <div onclick="setCategory('Water')" class="cursor-pointer category">🚰<br>Water</div>
+      <div onclick="setCategory('Internet')" class="cursor-pointer category">🌐<br>Internet</div>
+      <div onclick="setCategory('TV')" class="cursor-pointer category">📺<br>TV</div>
+      <div onclick="setCategory('Government')" class="cursor-pointer category">🏛<br>Gov Fee</div>
+      <div onclick="setCategory('Toll')" class="cursor-pointer category">🚗<br>Toll</div>
+      <div onclick="setCategory('Credit Card')" class="cursor-pointer category">💳<br>Card</div>
+
+    </div>
+
+    <!-- Providers -->
+    <h2 class="text-sm font-semibold mb-3 text-gray-600">Providers</h2>
+
+    <div id="providerList" class="space-y-3"></div>
+
+  </div>
+
+</div>
+
+<script>
+
+let selectedCategory = "All";
+
+const providers = [
+
+{ name:"Palli Bidyut (Prepaid)", category:"Electricity" },
+{ name:"Palli Bidyut (Postpaid)", category:"Electricity" },
+{ name:"DESCO (Prepaid)", category:"Electricity" },
+{ name:"DESCO (Postpaid)", category:"Electricity" },
+{ name:"DPDC (Prepaid)", category:"Electricity" },
+{ name:"DPDC (Postpaid)", category:"Electricity" },
+{ name:"NESCO (Prepaid)", category:"Electricity" },
+{ name:"NESCO (Postpaid)", category:"Electricity" },
+{ name:"WZPDCL", category:"Electricity" },
+{ name:"REB", category:"Electricity" },
+{ name:"BPDB", category:"Electricity" },
+{ name:"BREB", category:"Electricity" },
+
+{ name:"Titas Gas", category:"Gas" },
+{ name:"Karnaphuli Gas", category:"Gas" },
+{ name:"Jalalabad Gas", category:"Gas" },
+{ name:"Sundarban Gas", category:"Gas" },
+{ name:"Bakhrabad Gas", category:"Gas" },
+
+{ name:"Dhaka WASA", category:"Water" },
+{ name:"Chattogram WASA", category:"Water" },
+{ name:"Rajshahi WASA", category:"Water" },
+{ name:"Khulna WASA", category:"Water" },
+
+{ name:"Link3", category:"Internet" },
+{ name:"Amber IT", category:"Internet" },
+{ name:"Carnival Internet", category:"Internet" },
+{ name:"Dot Internet", category:"Internet" },
+{ name:"Aamra Networks", category:"Internet" },
+{ name:"Banglalion Broadband", category:"Internet" },
+{ name:"ADN Telecom", category:"Internet" },
+
+{ name:"Beximco Akash DTH", category:"TV" },
+{ name:"RealVU DTH", category:"TV" },
+{ name:"Cable Operator Billing", category:"TV" },
+
+{ name:"BRTA Fee", category:"Government" },
+{ name:"Passport Fee", category:"Government" },
+{ name:"NID Correction Fee", category:"Government" },
+{ name:"Traffic Fine", category:"Government" },
+{ name:"City Corporation Holding Tax", category:"Government" },
+
+{ name:"Padma Bridge Toll", category:"Toll" },
+{ name:"Jamuna Bridge Toll", category:"Toll" },
+{ name:"Metro Rail Ticket", category:"Toll" },
+
+{ name:"DBBL Credit Card", category:"Credit Card" },
+{ name:"BRAC Bank Credit Card", category:"Credit Card" },
+{ name:"City Bank Credit Card", category:"Credit Card" },
+{ name:"Islami Bank Credit Card", category:"Credit Card" }
+
+];
+
+function renderProviders() {
+  const list = document.getElementById("providerList");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  list.innerHTML = "";
+
+  providers.forEach(p => {
+    if (
+      (selectedCategory === "All" || p.category === selectedCategory) &&
+      p.name.toLowerCase().includes(search)
+    ) {
+      list.innerHTML += `
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 flex justify-between items-center cursor-pointer hover:shadow-md transition">
+          <div>
+            <p class="font-medium">${p.name}</p>
+            <p class="text-xs text-gray-500">${p.category}</p>
+          </div>
+          →
+        </div>
+      `;
+    }
+  });
+}
+
+function setCategory(cat) {
+  selectedCategory = cat;
+  renderProviders();
+}
+
+function filterProviders() {
+  renderProviders();
+}
+
+renderProviders();
+
+</script>
+
+</body>
+</html>
